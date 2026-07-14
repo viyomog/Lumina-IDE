@@ -1,0 +1,147 @@
+:root {
+  --bg-dark: #1e1e1e;
+  --bg-darker: #181818;
+  --bg-darkest: #111111;
+  --accent: #007acc;
+  --text-main: #d4d4d4;
+  --text-muted: #858585;
+  --border-color: #333333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+}
+
+.ide-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ide-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.activity-bar {
+  width: 50px;
+  background-color: var(--bg-darkest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.activity-icon {
+  width: 35px;
+  height: 35px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.activity-icon:hover {
+  background-color: #333333;
+}
+
+.activity-icon.active {
+  border-left: 2px solid var(--accent);
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--bg-darker);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 10px 15px;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: bold;
+}
+
+.sidebar-content {
+  flex: 1;
+  padding: 0 10px;
+}
+
+.file-item {
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+.file-item:hover {
+  background-color: #2a2d2e;
+}
+
+.file-item.active {
+  background-color: #37373d;
+  color: #fff;
+}
+
+.main-editor-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-dark);
+}
+
+.editor-tabs {
+  display: flex;
+  background-color: #252526;
+  height: 35px;
+}
+
+.editor-tab {
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-dark);
+  border-right: 1px solid var(--border-color);
+  border-top: 1px solid var(--accent);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.editor-content {
+  flex: 1;
+  padding: 20px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.status-bar {
+  height: 22px;
+  background-color: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+  justify-content: space-between;
+}
