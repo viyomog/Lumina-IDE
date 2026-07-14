@@ -1,40 +1,26 @@
 import React from 'react';
-import './index.css';
+import Titlebar from './features/titlebar/Titlebar.js';
+import ActivityBar from './features/sidebar/ActivityBar.js';
+import Sidebar from './features/sidebar/Sidebar.js';
+import EditorArea from './features/editor/EditorArea.js';
+import AIAssistant from './features/ai/AIAssistant.js';
+import StatusBar from './features/status/StatusBar.js';
+import { UIProvider } from './context/UIContext.js';
 
 function App() {
   return (
-    <div className="ide-container">
-      <div className="ide-body">
-        <div className="activity-bar">
-          <div className="activity-icon active"></div>
-          <div className="activity-icon"></div>
-          <div className="activity-icon"></div>
+    <UIProvider>
+      <div className="app-container">
+        <Titlebar />
+        <div className="main-body">
+          <ActivityBar />
+          <Sidebar />
+          <EditorArea />
+          <AIAssistant />
         </div>
-        
-        <div className="sidebar">
-          <div className="sidebar-header">Explorer</div>
-          <div className="sidebar-content">
-            <div className="file-item active">App.js</div>
-            <div className="file-item">index.css</div>
-            <div className="file-item">main.cjs</div>
-          </div>
-        </div>
-
-        <div className="main-editor-area">
-          <div className="editor-tabs">
-            <div className="editor-tab">App.js</div>
-          </div>
-          <div className="editor-content">
-            {`import React from 'react';\n\nfunction App() {\n  return (\n    <div>Hello Lumina IDE!</div>\n  );\n}\n\nexport default App;`}
-          </div>
-        </div>
+        <StatusBar />
       </div>
-      
-      <div className="status-bar">
-        <div className="status-left">Lumina IDE - Ready</div>
-        <div className="status-right">UTF-8</div>
-      </div>
-    </div>
+    </UIProvider>
   );
 }
 
