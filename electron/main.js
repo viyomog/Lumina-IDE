@@ -67,6 +67,33 @@ app.whenReady().then(() => {
     createWindow();
   });
 
+  const { spawn } = require('child_process');
+  const shells = {};
+
+  ipcMain.on('terminal:start', (event, id, cwd) => {
+    if (shells[id]) return;
+    const shell = spawn('cmd.exe', [], { cwd: cwd || process.cwd() });
+    shells[id] = shell;
+
+    shell.stdout.on('data', (data) => {
+      event.sender.send(`terminal:data:${id}`, data.toString());
+    });
+    
+    shell.stderr.on('data', (data) => {
+      event.sender.send(`terminal:data:${id}`, data.toString());
+    });
+
+    shell.on('exit', () => {
+      delete shells[id];
+    });
+  });
+
+  ipcMain.on('terminal:write', (event, id, data) => {
+    if (shells[id]) {
+      shells[id].stdin.write(data);
+    }
+  });
+
   ipcMain.handle('config:get', () => {
     return getConfig();
   });

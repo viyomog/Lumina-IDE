@@ -495,6 +495,71 @@ body {
 .term-path { color: #61afef; }
 .term-cmd { color: #98c379; }
 
+.terminal-split-view {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.terminal-main-area {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #cccccc;
+  line-height: 1.5;
+}
+
+.terminal-sidebar {
+  width: 200px;
+  background-color: #100f14;
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.term-session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 15px 4px 10px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.term-session-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.term-session-item.active {
+  background-color: #005f9e;
+  color: #ffffff;
+}
+
+.term-session-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.term-session-actions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+}
+
+.term-session-item:hover .term-session-actions,
+.term-session-item.active .term-session-actions {
+  opacity: 1;
+}
+
 /* AI Assistant Sidebar */
 .assistant-sidebar {
   width: 320px;

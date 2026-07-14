@@ -6,6 +6,7 @@ export const useTitlebarActions = () => {
     toggleSidebar, 
     toggleRightSidebar,
     setActivity,
+    workspaceRoot,
     setWorkspaceRoot,
     openFile,
     activeFile,

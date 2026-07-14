@@ -1,16 +1,28 @@
-# React + Vite
+# Lumina IDE
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Welcome to **Lumina IDE** - A modern, lightweight, AI-powered code editor built for speed and beautiful aesthetics!
 
-Currently, two official plugins are available:
+## About The Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This is an open-source code editor. Lumina IDE was built from the ground up to offer the sleekest, most futuristic developer experience out of the box, with integrated terminal capabilities, workspace persistence, and an AI-first approach.
 
-## React Compiler
+## 🤝 Contributing
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**All helpers and contributors are welcome!** 
 
-## Expanding the Oxlint configuration
+Lumina IDE is an open-source project, and we would love to see the community grow. If you have an idea for a feature, spot a bug, or want to improve the codebase, feel free to **fork** this repository and submit a pull request! You can add features, tweak the UI, or build plugins.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+However, please note that the original rights and ownership of the project belong to **Viyom Paliwal**. You are welcome to use it, modify it, and contribute to it, but please attribute the original work!
+
+## Features
+- Sleek, premium dark mode UI (One Dark inspired)
+- Fully functioning integrated Terminal (powered by xterm.js)
+- Workspace persistence
+- AI Assistant ready
+
+## How to Run Locally
+1. `npm install`
+2. `npm run dev`
+
+---
+*Created by Viyom Paliwal*
