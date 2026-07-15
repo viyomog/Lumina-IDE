@@ -68,30 +68,56 @@ app.whenReady().then(() => {
   });
 
   const { spawn } = require('child_process');
-  const shells = {};
+  const ptyServer = spawn('node', [path.join(__dirname, 'pty-server.js')]);
+  let activeWebContents = null;
 
-  ipcMain.on('terminal:start', (event, id, cwd) => {
-    if (shells[id]) return;
-    const shell = spawn('cmd.exe', [], { cwd: cwd || process.cwd() });
-    shells[id] = shell;
+  ptyServer.stdout.on('data', (data) => {
+    try {
+      const messages = data.toString().split('\n').filter(line => line.trim() !== '');
+      for (const msg of messages) {
+        const payload = JSON.parse(msg);
+        if (activeWebContents && payload.id !== undefined && payload.action === 'data') {
+          activeWebContents.send(`terminal:data:${payload.id}`, payload.data);
+        }
+      }
+    } catch(e) {
+      console.error('PTY parse error:', e);
+    }
+  });
 
-    shell.stdout.on('data', (data) => {
-      event.sender.send(`terminal:data:${id}`, data.toString());
-    });
-    
-    shell.stderr.on('data', (data) => {
-      event.sender.send(`terminal:data:${id}`, data.toString());
-    });
-
-    shell.on('exit', () => {
-      delete shells[id];
-    });
+  ipcMain.on('terminal:start', (event, id, cwd, cols, rows) => {
+    activeWebContents = event.sender;
+    ptyServer.stdin.write(JSON.stringify({
+      action: 'create',
+      id,
+      cwd: cwd || process.cwd(),
+      cols,
+      rows
+    }) + '\n');
   });
 
   ipcMain.on('terminal:write', (event, id, data) => {
-    if (shells[id]) {
-      shells[id].stdin.write(data);
-    }
+    ptyServer.stdin.write(JSON.stringify({
+      action: 'write',
+      id,
+      data
+    }) + '\n');
+  });
+
+  ipcMain.on('terminal:resize', (event, id, cols, rows) => {
+    ptyServer.stdin.write(JSON.stringify({
+      action: 'resize',
+      id,
+      cols,
+      rows
+    }) + '\n');
+  });
+
+  ipcMain.on('terminal:kill', (event, id) => {
+    ptyServer.stdin.write(JSON.stringify({
+      action: 'kill',
+      id
+    }) + '\n');
   });
 
   ipcMain.handle('config:get', () => {

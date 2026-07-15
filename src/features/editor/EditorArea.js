@@ -87,7 +87,7 @@ const EditorArea = () => {
   };
 
   return (
-    <div className="center-area" style={{ display: 'flex', flexDirection: 'column', height: '100%', flex: 1, backgroundColor: 'var(--bg-editor)', minHeight: 0 }}>
+    <div className="center-area" style={{ display: 'flex', flexDirection: 'column', height: '100%', flex: 1, backgroundColor: 'var(--bg-editor)', minHeight: 0, position: 'relative' }}>
       
       {openFiles.length > 0 ? (
         <div style={{ flex: 1, position: 'relative', display: 'flex', flexDirection: 'column', minHeight: 0 }}>

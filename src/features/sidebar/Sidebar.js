@@ -10,7 +10,6 @@ const Sidebar = () => {
   useEffect(() => {
     if (workspaceRoot && window.electronAPI) {
       window.electronAPI.readDir(workspaceRoot).then(items => {
-        // Sort: directories first, then files
         items.sort((a, b) => {
           if (a.isDirectory === b.isDirectory) return a.name.localeCompare(b.name);
           return a.isDirectory ? -1 : 1;

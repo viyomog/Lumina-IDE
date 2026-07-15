@@ -10,8 +10,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   readDir: (path) => ipcRenderer.invoke('fs:readdir', path),
   readFile: (path) => ipcRenderer.invoke('fs:readFile', path),
   writeFile: (path, content) => ipcRenderer.invoke('fs:writeFile', path, content),
-  startTerminal: (id, cwd) => ipcRenderer.send('terminal:start', id, cwd),
+  startTerminal: (id, cwd, cols, rows) => ipcRenderer.send('terminal:start', id, cwd, cols, rows),
   writeTerminal: (id, data) => ipcRenderer.send('terminal:write', id, data),
+  resizeTerminal: (id, cols, rows) => ipcRenderer.send('terminal:resize', id, cols, rows),
+  killTerminal: (id) => ipcRenderer.send('terminal:kill', id),
   onTerminalData: (id, callback) => {
     const channel = `terminal:data:${id}`;
     ipcRenderer.removeAllListeners(channel);

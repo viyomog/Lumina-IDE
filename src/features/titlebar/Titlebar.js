@@ -9,7 +9,7 @@ const Titlebar = () => {
   const menuRef = useRef(null);
   const menuItems = Object.keys(menus);
   const { handleMenuAction } = useTitlebarActions();
-  const { toggleTerminal, toggleSidebar, toggleRightSidebar, autoSave } = useUI();
+  const { toggleTerminal, toggleSidebar, toggleRightSidebar, isSidebarOpen, isTerminalOpen, isRightSidebarOpen, autoSave } = useUI();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -151,10 +151,14 @@ const Titlebar = () => {
       {/* Right Side: Layout Controls */}
       <div className="titlebar-right" style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '12px' }}>
         <div className="layout-controls" style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#cccccc' }}>
-          <VscLayoutSidebarLeft size={16} style={{ cursor: 'pointer' }} onClick={toggleSidebar} onMouseOver={(e) => e.currentTarget.style.color = '#ffffff'} onMouseOut={(e) => e.currentTarget.style.color = '#cccccc'} />
-          <VscLayoutPanel size={16} style={{ cursor: 'pointer' }} onClick={toggleTerminal} onMouseOver={(e) => e.currentTarget.style.color = '#ffffff'} onMouseOut={(e) => e.currentTarget.style.color = '#cccccc'} />
-          <VscLayoutSidebarRight size={16} style={{ cursor: 'pointer' }} onClick={toggleRightSidebar} onMouseOver={(e) => e.currentTarget.style.color = '#ffffff'} onMouseOut={(e) => e.currentTarget.style.color = '#cccccc'} />
-          <VscLayoutMenubar size={16} style={{ cursor: 'pointer' }} onMouseOver={(e) => e.currentTarget.style.color = '#ffffff'} onMouseOut={(e) => e.currentTarget.style.color = '#cccccc'} />
+          <VscLayoutSidebarLeft size={16} style={{ cursor: 'pointer', color: isSidebarOpen ? '#ffffff' : '#666666' }} title="Toggle Primary Side Bar" onClick={toggleSidebar} onMouseOver={(e) => e.currentTarget.style.color = '#ffffff'} onMouseOut={(e) => e.currentTarget.style.color = isSidebarOpen ? '#ffffff' : '#666666'} />
+          <VscLayoutPanel size={16} style={{ cursor: 'pointer', color: isTerminalOpen ? '#ffffff' : '#666666' }} title="Toggle Panel" onClick={toggleTerminal} onMouseOver={(e) => e.currentTarget.style.color = '#ffffff'} onMouseOut={(e) => e.currentTarget.style.color = isTerminalOpen ? '#ffffff' : '#666666'} />
+          <VscLayoutSidebarRight size={16} style={{ cursor: 'pointer', color: isRightSidebarOpen ? '#ffffff' : '#666666' }} title="Toggle Secondary Side Bar" onClick={toggleRightSidebar} onMouseOver={(e) => e.currentTarget.style.color = '#ffffff'} onMouseOut={(e) => e.currentTarget.style.color = isRightSidebarOpen ? '#ffffff' : '#666666'} />
+          <VscLayoutMenubar size={16} style={{ cursor: 'pointer', color: '#666666' }} title="Reset Layout" onClick={() => {
+            if (!isSidebarOpen) toggleSidebar();
+            if (!isTerminalOpen) toggleTerminal();
+            if (isRightSidebarOpen) toggleRightSidebar();
+          }} onMouseOver={(e) => e.currentTarget.style.color = '#ffffff'} onMouseOut={(e) => e.currentTarget.style.color = '#666666'} />
         </div>
       </div>
     </div>

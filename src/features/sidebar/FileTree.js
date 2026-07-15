@@ -35,7 +35,6 @@ const FileTreeItem = ({ item, level = 0 }) => {
     if (item.isDirectory) {
       if (!isOpen && window.electronAPI) {
         const items = await window.electronAPI.readDir(item.path);
-        // Sort: directories first, then files
         items.sort((a, b) => {
           if (a.isDirectory === b.isDirectory) return a.name.localeCompare(b.name);
           return a.isDirectory ? -1 : 1;

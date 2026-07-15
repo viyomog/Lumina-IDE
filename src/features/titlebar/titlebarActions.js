@@ -80,7 +80,7 @@ export const useTitlebarActions = () => {
         break;
 
       case 'file_close_window':
-      case 'file_close_editor': // For now, close window
+      case 'file_close_editor':
         if (window.electronAPI) window.electronAPI.closeWindow();
         break;
 
